@@ -1,9 +1,7 @@
 language: ja-JP
 reviews:
-  path_filters:
-    - "!data/**"
   path_instructions:
     - path: "robot/**/*.py"
       instructions: |
-        - 長さは mm、角度は rad で扱う。違う単位を使う引数や変数は、名前の最後に単位を付ける（例: angle_deg）。付いていなければ指摘する。
-        - Motor.send() に渡す角度は、必ず limits.clamp() を通す。通していなければ指摘する。
+        - モーターへの指令は 0.05 秒以上の間隔を空ける。これより速いと、モーター側が指令を取りこぼす。短い間隔で送っていれば指摘する。
+        - 角度は rad で扱う。度で受け取る引数は、名前の最後に _deg を付ける。
